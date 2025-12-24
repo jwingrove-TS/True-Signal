@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>True Signal, LLC</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- Fonts: Maven Pro (body) + Expletus Sans (headings, accents) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Expletus+Sans:wght@500;600;700&family=Maven+Pro:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root {
+      --bg: #1c1c1c;           
+      --card-bg: #f4f3f0;     
+      --accent: #d4bf91;       
+      --text-main: #1c1c1c;
+      --text-muted: #5b5c5c;
+      --border-subtle: rgba(28, 28, 28, 0.4);
+      --radius-lg: 24.3px;
+      --radius-md: 999px;
+      --shadow-soft: 0 24.3px 54px rgba(0, 0, 0, 0.6);
+      --scale: clamp(1.0, 1.5 * (100vw / 1323px), 1.5); /* Fluid scaling, max 1.5 at full width */
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      font-family: "Maven Pro", system-ui, -apple-system, BlinkMacSystemFont,
+        "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text-main);
+      display: flex;
+      flex-direction: column;
+      padding: 21px 21.6px;
+      gap: 0;
+    }
+
+    .shell {
+      width: 100%;
+      max-width: 1323px;
+      transform: scale(var(--scale));
+      transform-origin: top center;
+      margin: 0 auto;
+    }
+
+    /* Top bar - centered title, phone on right */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24.3px;
+      padding: 16.2px 32.4px;
+      border-radius: var(--radius-lg);
+      background: #1c1c1c;
+      border: 1px solid rgba(212, 191, 145, 0.6);
+    }
+
+    .top-bar-center {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+    }
+
+    .top-bar-left {
+      display: flex;
+      align-items: center;
+      gap: 13.5px;
+    }
+
+    .top-bar-left img {
+      height: 40.5px;
+      width: auto;
+      display: block;
+    }
+
+    .top-bar-tagline {
+      font-family: "Expletus Sans", system-ui, sans-serif;
+      font-size: 14.85px;
+      letter-spacing: 0.216em;
+      text-transform: uppercase;
+      color: #b2b4b3;
+    }
+
+    .top-bar-cta {
+      font-size: 14.85px;
+      color: #b2b4b3;
+    }
+
+    .top-bar-cta a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .grid {
+      display: grid;
+      gap: 54px;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.1fr); /* EQUAL WIDTHS */
+      align-items: stretch;
+    }
+
+    @media (max-width: 1000px) { /* Stacks when browser shrinks to 1000px grid width */
+      body {
+        padding: 12px 16.2px;
+      }
+      .grid {
+        grid-template-columns: 1fr;
+        gap: 35px; /* Slightly reduced gap when stacked */
+      }
+    }
+
+    @media (max-width: 700px) {
+      body {
+        padding: 12px 16.2px;
+      }
+      .grid {
+        grid-template-columns: 1fr;
+        gap: 35px; /* Slightly reduced gap when stacked */
+      }
+    }
+
+    .intro-card,
+    .form-card {
+      border-radius: var(--radius-lg);
+      padding: 35.1px 35.1px 32.4px;
+      border: 1px solid var(--border-subtle);
+      background: var(--card-bg);
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .form-card {
+      padding: 32.4px 29.7px 29.7px;
+    }
+
+    .logo-row {
+      display: flex;
+      align-items: center;
+      gap: 18.9px;
+      margin-bottom: 24.3px;
+    }
+
+    .logo-row img {
+      height: 59.4px;
+      width: auto;
+      display: block;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10.8px;
+      padding: 5.4px 13.5px;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(28, 28, 28, 0.4);
+      background: var(--card-bg);
+      color: var(--text-muted);
+      font-family: "Expletus Sans", system-ui, sans-serif;
+      font-size: 14.85px;
+      letter-spacing: 0.135em;
+      text-transform: uppercase;
+      margin-bottom: 16.2px;
+    }
+
+    .pill-dot {
+      width: 8.1px;
+      height: 8.1px;
+      border-radius: 999px;
+      background: #2e7d32;
+    }
+
+    .hero-section {
+      display: flex;
+      align-items: flex-start;
+      gap: 32.4px;
+      margin-bottom: 24.3px;
+    }
+
+    .hero-text {
+      flex: 1;
+    }
+
+    .hero-text h1 {
+      font-family: "Expletus Sans", system-ui, sans-serif;
+      font-size: clamp(35.1px, 4.32vw, 43.2px);
+      line-height: 1.1;
+      letter-spacing: -0.0405em;
+      margin-bottom: 13.5px;
+    }
+
+    .accent-text {
+      color: var(--accent);
+    }
+
+    .hero-map {
+      flex-shrink: 0;
+    }
+
+    .hero-map img {
+      height: 108px;
+      width: auto;
+      border-radius: 16.2px;
+      box-shadow: 0 10.8px 27px rgba(0, 0, 0, 0.3);
+    }
+
+    @media (max-width: 1080px) {
+      .hero-section {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 21.6px;
+      }
+      .hero-map img {
+        align-self: center;
+        height: 81px;
+      }
+    }
+
+    .subtitle {
+      font-size: 18.9px;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-bottom: 24.3px;
+    }
+
+    .services {
+      list-style: disc;
+      padding-left: 24.3px;
+      margin-bottom: 32.4px;
+      font-size: 18.9px;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .services li + li {
+      margin-top: 16.2px;
+    }
+
+    .contact-quick {
+      margin-top: 18.9px;
+      padding-top: 18.9px;
+      border-top: 1.8px dashed rgba(28, 28, 28, 0.5);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18.9px;
+      font-size: 17.55px;
+    }
+
+    .contact-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10.8px;
+      color: var(--text-main);
+      text-decoration: none;
+      padding: 9.45px 16.2px;
+      border-radius: 999px;
+      background: var(--card-bg);
+      border: 1.35px solid rgba(28, 28, 28, 0.6);
+      transition: border-color 0.18s ease, background-color 0.18s ease,
+        transform 0.18s ease;
+    }
+
+    .contact-link:hover {
+      border-color: var(--accent);
+      background: var(--accent);
+      transform: translateY(-1.35px);
+    }
+
+    .contact-link span {
+      font-size: 16.2px;
+      color: var(--bg);
+    }
+
+    .contact-link svg {
+      color: var(--bg);
+      width: 18.9px;
+      height: 18.9px;
+    }
+
+    .form-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 21.6px;
+      gap: 13.5px;
+    }
+
+    .form-header-left {
+      display: flex;
+      align-items: center;
+      gap: 13.5px;
+    }
+
+    .submark {
+      height: 45.9px;
+      width: 45.9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .submark img {
+      max-width: 100%;
+      max-height: 100%;
+      display: block;
+    }
+
+    .form-header-text h2 {
+      font-family: "Expletus Sans", system-ui, sans-serif;
+      font-size: 22.95px;
+      letter-spacing: -0.0405em;
+    }
+
+    .helper-text {
+      font-size: 14.85px;
+      color: var(--text-muted);
+      margin-top: 5.4px;
+    }
+
+    .status-pill {
+      font-family: "Expletus Sans", system-ui, sans-serif;
+      font-size: 14.85px;
+      padding: 5.4px 12.15px;
+      border-radius: 999px;
+      border: 1.35px solid var(--accent);
+      color: var(--accent);
+      background: #1c1c1c;
+      letter-spacing: 0.108em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 18.9px;
+      margin-top: 5.4px;
+    }
+
+    label {
+      font-size: 16.2px;
+      display: block;
+      margin-bottom: 5.4px;
+      color: var(--text-muted);
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 8.1px;
+    }
+
+    input,
+    textarea {
+      font-family: "Maven Pro", system-ui, -apple-system, BlinkMacSystemFont,
+        "Segoe UI", sans-serif;
+      font-size: 18.9px;
+      padding: 13.5px 14.85px;
+      border-radius: 13.5px;
+      border: 1.35px solid rgba(28, 28, 28, 0.6);
+      background: #f4f3f0;
+      color: var(--text-main);
+      outline: none;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease,
+        background-color 0.18s ease;
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: #7a7b7b;
+      font-size: 17.55px;
+    }
+
+    input:focus,
+    textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1.35px rgba(212, 191, 145, 0.7);
+      background: #f4f3f0;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 148.5px;
+      max-height: 297px;
+    }
+
+    .inline-fields {
+      display: flex;
+      gap: 16.2px;
+      flex-wrap: wrap;
+    }
+
+    .inline-fields .field {
+      flex: 1 1 202.5px;
+    }
+
+    .actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16.2px;
+      margin-top: 8.1px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      border: none;
+      cursor: pointer;
+      font-family: "Expletus Sans", system-ui, sans-serif;
+      padding: 12.15px 24.3px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: var(--bg);
+      font-weight: 600;
+      font-size: 17.55px;
+      letter-spacing: 0.162em;
+      text-transform: uppercase;
+      box-shadow: 0 16.2px 37.8px rgba(212, 191, 145, 0.55);
+      transition: transform 0.15s ease, box-shadow 0.15s ease,
+        filter 0.15s ease;
+      white-space: nowrap;
+    }
+
+    button:hover {
+      transform: translateY(-1.35px);
+      box-shadow: 0 21.6px 48.6px rgba(212, 191, 145, 0.7);
+      filter: brightness(1.05);
+    }
+
+    button:active {
+      transform: translateY(0);
+      box-shadow: 0 13.5px 27px rgba(212, 191, 145, 0.45);
+      filter: brightness(0.98);
+    }
+
+    .response-time {
+      font-size: 14.85px;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <!-- Top bar with centered title -->
+    <header class="top-bar">
+      <div class="top-bar-left">
+        <img
+          src="True Signal Horizontal_Alt 1_high res.png"
+          alt="True Signal logo on dark background"
+        />
+      </div>
+      <div class="top-bar-center">
+        <div class="top-bar-tagline">TRUE SIGNAL, LLC</div>
+      </div>
+      <div class="top-bar-cta">
+        <a href="tel:+17209002404">(720) 900-2404</a>
+      </div>
+    </header>
+
+    <div class="grid">
+      <!-- LEFT: Info -->
+      <section class="intro-card">
+        <div class="logo-row">
+          <img
+            src="True Signal Horizontal_high res.png"
+            alt="True Signal logo"
+          />
+        </div>
+
+        <div class="pill">
+          <span class="pill-dot"></span>
+          <span>Serving the <strong>COLORADO FRONT RANGE</strong></span>
+        </div>
+
+        <div class="hero-section">
+          <div class="hero-text">
+            <h1>
+              Let's talk about<br />
+              <span class="accent-text">your next project.</span>
+            </h1>
+          </div>
+          <div class="hero-map">
+            <img src="Colorado Map.png" alt="Colorado Front Range" />
+          </div>
+        </div>
+
+        <p class="subtitle">
+          Public safety radio systems need to work when you need them most. Clear
+          coverage mapping, system testing, and field‑proven diagnostics.
+        </p>
+
+        <ul class="services">
+          <li>Public Safety Radio Pre-Testing</li>
+          <li>ERCES (Public Safety DAS) Annual Testing</li>
+          <li>ERCES Diagnostics &amp; Troubleshooting</li>
+        </ul>
+
+        <div class="contact-quick">
+          <a class="contact-link" href="tel:+17209002404">
+            <svg width="18.9" height="18.9" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                fill="currentColor"
+                d="M6.62 3.44 5.27 4.8a2.28 2.28 0 0 0-.39 2.63 19.6 19.6 0 0 0 4.69 6.35 19.6 19.6 0 0 0 6.35 4.69 2.28 2.28 0 0 0 2.63-.39l1.36-1.35a1 1 0 0 0 0-1.41l-2.37-2.37a1 1 0 0 0-1.06-.23l-2.27.85-3.05-3.05.85-2.27a1 1 0 0 0-.23-1.06L8.03 3.44a1 1 0 0 0-1.41 0Z"
+              />
+            </svg>
+            <span>(720) 900-2404</span>
+          </a>
+
+          <a class="contact-link" href="mailto:info@truesignalrf.com">
+            <svg width="18.9" height="18.9" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                fill="currentColor"
+                d="M4.5 5.75A1.75 1.75 0 0 0 2.75 7.5v9A1.75 1.75 0 0 0 4.5 18.25h15A1.75 1.75 0 0 0 21.25 16.5v-9A1.75 1.75 0 0 0 19.5 5.75Zm.56 1.5h13.88l-6.05 4.37a1.75 1.75 0 0 1-2.03 0Z"
+              />
+            </svg>
+            <span>info@truesignalrf.com</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- RIGHT: Form -->
+      <section class="form-card">
+        <div class="form-header">
+          <div class="form-header-left">
+            <div class="submark">
+              <img src="True Signal box_hr.png" alt="True Signal submark" />
+            </div>
+            <div class="form-header-text">
+              <h2>Send a quick message</h2>
+              <p class="helper-text">
+                Tell us what you need and we'll get back within one business day.
+              </p>
+            </div>
+          </div>
+          <div class="status-pill">Average reply · &lt; 24h</div>
+        </div>
+
+        <form
+          action="mailto:info@truesignalrf.com"
+          method="POST"
+          enctype="text/plain"
+        >
+          <div class="inline-fields">
+            <div class="field">
+              <label for="name">Name</label>
+              <input
+                id="name"
+                name="name"
+                type="text"
+                required
+                placeholder="Jane Doe"
+              />
+            </div>
+            <div class="field">
+              <label for="email">Email</label>
+              <input
+                id="email"
+                name="email"
+                type="email"
+                required
+                placeholder="you@example.com"
+              />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="message">How can we help?</label>
+            <textarea
+              id="message"
+              name="message"
+              required
+              placeholder="Briefly describe the site or system you're working on…"
+            ></textarea>
+          </div>
+
+          <div class="actions">
+            <button type="submit">Send message</button>
+            <p class="response-time">
+              Prefer email? Write to <strong>info@truesignalrf.com</strong>.
+            </p>
+          </div>
+        </form>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
